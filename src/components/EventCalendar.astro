@@ -1,0 +1,64 @@
+---
+interface Props {
+	locale?: string;
+}
+
+const { locale = 'en' } = Astro.props;
+const fallbackMessage = locale === 'es' ? 'Próximos eventos — ¡Estén atentos!' : 'Events coming soon — stay tuned!';
+---
+
+<section class="py-16 md:py-24">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+		<h1 class="text-4xl md:text-5xl font-bold text-dark-teal mb-8 text-center">
+			{locale === 'es' ? 'Eventos' : 'Events'}
+		</h1>
+
+		<!-- Bandsintown Widget -->
+		<div id="bandsintown-widget" class="mb-8">
+			<a
+				class="bit-widget-initializer"
+				data-artist-name="IANÄWA"
+				data-display-local-dates="false"
+				data-display-past-dates="false"
+				data-auto-style="false"
+				data-text-color="#333333"
+				data-link-color="#203C40"
+				data-background-color="rgba(0,0,0,0)"
+				data-display-limit="15"
+				data-display-start-time="false"
+				data-link-text-color="#FFFFFF"
+				data-display-lineup="false"
+				data-display-play-my-city="true"
+				data-separator-color="rgba(124,124,124,0.25)"
+				data-language={locale}
+			></a>
+		</div>
+
+		<!-- Fallback message -->
+		<noscript>
+			<p class="text-center text-gray text-lg">{fallbackMessage}</p>
+		</noscript>
+
+		<div id="events-fallback" class="text-center text-gray text-lg">
+			<p>{fallbackMessage}</p>
+		</div>
+	</div>
+</section>
+
+<script is:inline src="https://widgetv3.bandsintown.com/main.min.js"></script>
+<script>
+	document.addEventListener('astro:page-load', () => {
+		// Hide fallback if widget loads successfully
+		const widget = document.querySelector('.bit-widget-initializer');
+		const fallback = document.getElementById('events-fallback');
+		if (widget && fallback) {
+			// Give widget time to render
+			setTimeout(() => {
+				const events = document.querySelectorAll('.bit-event');
+				if (events.length > 0) {
+					fallback.style.display = 'none';
+				}
+			}, 3000);
+		}
+	});
+</script>

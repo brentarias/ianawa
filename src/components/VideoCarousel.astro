@@ -1,0 +1,83 @@
+---
+interface Video {
+	title: string;
+	youtubeId: string;
+}
+
+interface Props {
+	title: string;
+	videos: Video[];
+}
+
+const { title, videos } = Astro.props;
+---
+
+<section id="videos" class="py-16 md:py-24 bg-white">
+	<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+		<h2 class="text-3xl md:text-4xl font-bold text-dark-teal mb-8 text-center">{title}</h2>
+
+		<!-- Horizontal scroll carousel with CSS scroll-snap -->
+		<div class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 -mx-4 px-4"
+			 style="scrollbar-width: thin; scrollbar-color: #2A5A5E transparent;">
+			{videos.map((video) => (
+				<div class="flex-none w-[320px] md:w-[400px] snap-center" data-video-facade>
+					<div class="relative aspect-video rounded-xl overflow-hidden bg-charcoal cursor-pointer group"
+						 data-youtube-id={video.youtubeId}>
+						<!-- Thumbnail -->
+						<img
+							src={`https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg`}
+							alt={`${video.title} — IANÄWA music video`}
+							class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+							loading="lazy"
+						/>
+						<!-- Play button overlay -->
+						<div class="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/20 transition-colors">
+							<div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" class="w-8 h-8 ml-1">
+									<path d="M8 5v14l11-7z"/>
+								</svg>
+							</div>
+						</div>
+					</div>
+					<p class="mt-3 text-charcoal font-medium text-sm text-center">{video.title}</p>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<script>
+	function initVideoFacades() {
+		document.querySelectorAll('[data-video-facade]').forEach((facade) => {
+			const container = facade.querySelector('[data-youtube-id]') as HTMLElement | null;
+			if (!container || container.dataset.initialized) return;
+			
+			container.dataset.initialized = 'true';
+			
+			container.addEventListener('click', () => {
+				const youtubeId = container.dataset.youtubeId;
+				if (!youtubeId) return;
+
+				const iframe = document.createElement('iframe');
+				iframe.src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1`;
+				iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+				iframe.allowFullscreen = true;
+				iframe.className = 'absolute inset-0 w-full h-full';
+
+				container.innerHTML = '';
+				container.classList.remove('cursor-pointer');
+				container.appendChild(iframe);
+			});
+		});
+	}
+
+	// Run immediately if DOM is ready, otherwise wait for DOMContentLoaded
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initVideoFacades);
+	} else {
+		initVideoFacades();
+	}
+	
+	// Also support Astro ViewTransitions if used
+	document.addEventListener('astro:page-load', initVideoFacades);
+</script>

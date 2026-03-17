@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OfferingCard from '../components/OfferingCard.astro';
+import { getSiteContent } from '../lib/content';
+
+const homeContent = await getSiteContent('en', 'home');
+const offeringsContent = await getSiteContent('en', 'offerings');
+---
+
+<BaseLayout
+	title={offeringsContent?.title || 'Offerings'}
+	description={offeringsContent?.description || 'Discover IANÄWA\'s sacred ceremonies and transformative experiences.'}
+	nav={homeContent?.nav}
+	contact={homeContent?.contact}
+>
+	<section class="py-16 md:py-24">
+		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+			<h1 class="text-4xl md:text-5xl font-bold text-dark-teal mb-4 text-center">
+				{offeringsContent?.title || 'Offerings'}
+			</h1>
+			<p class="text-lg text-gray text-center mb-12 max-w-2xl mx-auto">
+				{offeringsContent?.description}
+			</p>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+				{offeringsContent?.offerings?.map((offering: any) => (
+					<OfferingCard title={offering.title} description={offering.description} />
+				))}
+			</div>
+		</div>
+	</section>
+</BaseLayout>

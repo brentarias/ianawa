@@ -1,0 +1,45 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+const currentLocale = Astro.currentLocale || 'en';
+const currentPath = Astro.url.pathname;
+
+// Determine the path without locale prefix
+let pagePath = currentPath;
+if (currentPath.startsWith('/es/')) {
+	pagePath = currentPath.replace(/^\/es/, '') || '/';
+} else if (currentPath.startsWith('/es')) {
+	pagePath = currentPath.replace(/^\/es$/, '/');
+}
+
+const enUrl = getRelativeLocaleUrl('en', pagePath);
+const esUrl = getRelativeLocaleUrl('es', pagePath);
+---
+
+<div class="flex items-center gap-2 text-sm">
+	<a
+		href={enUrl}
+		class:list={[
+			'px-2 py-1 rounded transition-colors',
+			currentLocale === 'en'
+				? 'bg-teal text-white font-semibold'
+				: 'text-cream/80 hover:text-white',
+		]}
+		aria-label="Switch to English"
+	>
+		EN
+	</a>
+	<span class="text-cream/40">|</span>
+	<a
+		href={esUrl}
+		class:list={[
+			'px-2 py-1 rounded transition-colors',
+			currentLocale === 'es'
+				? 'bg-teal text-white font-semibold'
+				: 'text-cream/80 hover:text-white',
+		]}
+		aria-label="Cambiar a Español"
+	>
+		ES
+	</a>
+</div>

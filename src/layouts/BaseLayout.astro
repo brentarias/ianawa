@@ -1,0 +1,46 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	image?: string;
+	nav?: {
+		home: string;
+		offerings: string;
+		events: string;
+		music: string;
+		gallery: string;
+	};
+	contact?: {
+		heading: string;
+		nameLabel: string;
+		namePlaceholder: string;
+		emailLabel: string;
+		emailPlaceholder: string;
+		messageLabel: string;
+		messagePlaceholder: string;
+		sendButton: string;
+		thankYou: string;
+	};
+}
+
+const { title, description, image, nav, contact } = Astro.props;
+const lang = Astro.currentLocale || 'en';
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<BaseHead title={title} description={description} image={image} lang={lang} />
+	</head>
+	<body class="min-h-screen flex flex-col">
+		<Header nav={nav} />
+		<main class="flex-1">
+			<slot />
+		</main>
+		<Footer nav={nav} contact={contact} />
+	</body>
+</html>

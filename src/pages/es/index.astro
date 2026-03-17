@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/HeroSection.astro';
+import FeaturedImagesGrid from '../../components/FeaturedImagesGrid.astro';
+import AboutSection from '../../components/AboutSection.astro';
+import StreamingLinks from '../../components/StreamingLinks.astro';
+import VideoCarousel from '../../components/VideoCarousel.astro';
+import { getSiteContent, getVideos, getAlbum } from '../../lib/content';
+
+const homeContent = await getSiteContent('es', 'home');
+const videos = await getVideos();
+const album = await getAlbum();
+
+const aboutSection = homeContent?.sections?.find((s: any) => s.id === 'about');
+const albumSection = homeContent?.sections?.find((s: any) => s.id === 'album');
+const videosSection = homeContent?.sections?.find((s: any) => s.id === 'videos');
+---
+
+<BaseLayout
+	title={homeContent?.title || 'IANÄWA'}
+	description={homeContent?.description || 'Entrelazando los sonidos vibrantes de la Tierra con cantos de medicina.'}
+	nav={homeContent?.nav}
+	contact={homeContent?.contact}
+>
+	<HeroSection tagline={homeContent?.heroTagline || 'Entrelazando los sonidos vibrantes de la Tierra con cantos de medicina'} />
+
+	<!-- Featured Images Grid (below hero, above about) -->
+	<FeaturedImagesGrid />
+
+	{aboutSection && (
+		<AboutSection
+			title={aboutSection.title}
+			paragraphs={aboutSection.paragraphs || []}
+		/>
+	)}
+
+	{album && (
+		<StreamingLinks
+			title={albumSection?.title || album.title}
+			description={albumSection?.content || album.description}
+			links={album.links}
+		/>
+	)}
+
+	{videos.length > 0 && (
+		<VideoCarousel
+			title={videosSection?.title || 'Videos'}
+			videos={videos}
+		/>
+	)}
+</BaseLayout>

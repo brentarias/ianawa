@@ -1,0 +1,19 @@
+---
+interface Props {
+	title: string;
+	paragraphs: string[];
+}
+
+const { title, paragraphs } = Astro.props;
+---
+
+<section id="about" class="py-16 md:py-24 bg-white">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+		<h2 class="text-3xl md:text-4xl font-bold text-dark-teal mb-8 text-center">{title}</h2>
+		<div class="space-y-6 text-charcoal leading-relaxed text-lg">
+			{paragraphs.map((paragraph) => (
+				<p>{paragraph}</p>
+			))}
+		</div>
+	</div>
+</section>

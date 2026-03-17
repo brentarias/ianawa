@@ -1,0 +1,18 @@
+---
+interface Props {
+	title: string;
+	message?: string;
+}
+
+const { title, message = 'Content coming soon.' } = Astro.props;
+---
+
+<section class="py-24 md:py-32">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+		<h1 class="text-4xl md:text-5xl font-bold text-dark-teal mb-6">{title}</h1>
+		<p class="text-xl text-gray leading-relaxed max-w-2xl mx-auto">{message}</p>
+		<div class="mt-8">
+			<slot />
+		</div>
+	</div>
+</section>

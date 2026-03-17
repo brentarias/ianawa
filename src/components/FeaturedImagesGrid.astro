@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import jiboaImage from '../assets/Jiboya.webp';
+import kakaneieImage from '../assets/ianawa_kakaneie_1.28.2-2.webp';
+import concertImage from '../assets/581A7285_20211009180358462-1-1536x1024.webp';
+
+const images = [
+	{
+		src: jiboaImage,
+		alt: 'IANÄWA - Jiboya ceremonial imagery',
+	},
+	{
+		src: kakaneieImage,
+		alt: 'IANÄWA - Kakaneie music video still',
+	},
+	{
+		src: concertImage,
+		alt: 'IANÄWA performing live at a concert',
+	},
+];
+---
+
+<section class="py-8 bg-cream">
+	<div class="max-w-7xl mx-auto px-4">
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+			{images.map((image) => (
+				<div class="overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
+					<Image
+						src={image.src}
+						alt={image.alt}
+						class="w-full h-64 md:h-80 object-cover hover:scale-105 transition-transform duration-500 filter sepia-[0.15] hover:sepia-0"
+						widths={[400, 600, 800]}
+						loading="lazy"
+					/>
+				</div>
+			))}
+		</div>
+	</div>
+</section>

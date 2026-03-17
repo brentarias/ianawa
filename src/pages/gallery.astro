@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderPage from '../components/PlaceholderPage.astro';
+import { getSiteContent } from '../lib/content';
+
+const homeContent = await getSiteContent('en', 'home');
+const galleryContent = await getSiteContent('en', 'gallery');
+---
+
+<BaseLayout
+	title={galleryContent?.title || 'Gallery'}
+	description={galleryContent?.description || 'Photos from IANÄWA\'s ceremonies, concerts, and sacred gatherings.'}
+	nav={homeContent?.nav}
+	contact={homeContent?.contact}
+>
+	<PlaceholderPage
+		title={galleryContent?.title || 'Gallery'}
+		message={galleryContent?.placeholder || 'Gallery content coming soon. Stay tuned for photos from our ceremonies and performances.'}
+	/>
+</BaseLayout>

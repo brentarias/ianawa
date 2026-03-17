@@ -1,5 +1,5 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
-
-export const SITE_TITLE = 'Astro Blog';
-export const SITE_DESCRIPTION = 'Welcome to my website!';
+// Site-wide constants for IANÄWA
+export const SITE_TITLE = 'IANÄWA';
+export const SITE_DESCRIPTION =
+  'Intertwining the vibrant sounds of Earth with medicine chants. A collaboration between Uttama and Aiyana blending earth sounds, medicine songs, and global instruments.';
+export const SITE_URL = 'https://www.ianawa.com';

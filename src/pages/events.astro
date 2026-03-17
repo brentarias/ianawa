@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventCalendar from '../components/EventCalendar.astro';
+import { getSiteContent } from '../lib/content';
+
+const homeContent = await getSiteContent('en', 'home');
+---
+
+<BaseLayout
+	title="Events"
+	description="Upcoming IANÄWA concerts, ceremonies, and sacred gatherings. Find an event near you."
+	nav={homeContent?.nav}
+	contact={homeContent?.contact}
+>
+	<EventCalendar locale="en" />
+</BaseLayout>

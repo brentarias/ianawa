@@ -1,0 +1,51 @@
+---
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import albumCover from '../assets/Album-Cover.webp';
+
+interface StreamingLink {
+	platform: string;
+	url: string;
+	icon?: string;
+}
+
+interface Props {
+	title: string;
+	description: string;
+	links: StreamingLink[];
+}
+
+const { title, description, links } = Astro.props;
+---
+
+<section id="album" class="py-16 md:py-24 bg-cream">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+		<h2 class="text-3xl md:text-4xl font-bold text-dark-teal mb-6">{title}</h2>
+		
+		<!-- Album Cover Art -->
+		<div class="mb-8 flex justify-center">
+			<Image
+				src={albumCover}
+				alt="Con Plumas Vienen Los Abuelos - Album Cover"
+				class="w-64 h-64 md:w-80 md:h-80 rounded-lg shadow-lg object-cover"
+				widths={[256, 320, 512]}
+				loading="lazy"
+			/>
+		</div>
+		
+		<p class="text-charcoal text-lg leading-relaxed mb-8 max-w-2xl mx-auto">{description}</p>
+		<div class="flex flex-wrap justify-center gap-4">
+			{links.map((link) => (
+				<a
+					href={link.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex items-center gap-2 px-5 py-3 bg-dark-teal hover:bg-teal text-cream rounded-lg transition-colors font-medium text-sm"
+				>
+					{link.icon && <Icon name={link.icon} class="w-5 h-5" />}
+					{link.platform}
+				</a>
+			))}
+		</div>
+	</div>
+</section>

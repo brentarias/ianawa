@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaceholderPage from '../components/PlaceholderPage.astro';
+import StreamingLinks from '../components/StreamingLinks.astro';
+import { getSiteContent, getAlbum } from '../lib/content';
+
+const homeContent = await getSiteContent('en', 'home');
+const musicContent = await getSiteContent('en', 'music');
+const album = await getAlbum();
+---
+
+<BaseLayout
+	title={musicContent?.title || 'Music'}
+	description={musicContent?.description || 'Listen to IANÄWA\'s music across all streaming platforms.'}
+	nav={homeContent?.nav}
+	contact={homeContent?.contact}
+>
+	<PlaceholderPage title={musicContent?.title || 'Music'} message={musicContent?.placeholder}>
+		{album && (
+			<div class="mt-8">
+				<StreamingLinks
+					title={album.title}
+					description={album.description}
+					links={album.links}
+				/>
+			</div>
+		)}
+	</PlaceholderPage>
+</BaseLayout>

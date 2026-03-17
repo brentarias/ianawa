@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/581A7285_20211009180358462-1-1536x1024.webp';
+
+interface Props {
+	tagline: string;
+}
+
+const { tagline } = Astro.props;
+---
+
+<section class="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden">
+	<!-- Layer 1: Static image fallback (lowest z-index, always present) -->
+	<Image
+		src={heroImage}
+		alt="IANÄWA performing live at a concert"
+		class="absolute inset-0 w-full h-full object-cover z-0"
+		widths={[768, 1024, 1536]}
+		loading="eager"
+	/>
+
+	<!-- Layer 2: Background video (sits on top of image; if it plays, it covers the image) -->
+	<video
+		autoplay
+		loop
+		muted
+		playsinline
+		class="absolute inset-0 w-full h-full object-cover z-[1]"
+		src="https://res.cloudinary.com/dmzx8w015/video/upload/q_auto,f_auto,w_1920/v1773716290/Ianawa-Header_yy3tfv.mp4"
+	>
+	</video>
+
+	<!-- Layer 3: Dark overlay for text readability -->
+	<div class="absolute inset-0 bg-dark-teal/60 z-[2]"></div>
+
+	<!-- Layer 4: Content (text) -->
+	<div class="relative z-[3] text-center px-4 max-w-4xl mx-auto">
+		<h1 class="text-5xl md:text-7xl font-bold text-cream mb-6 tracking-wider">IANÄWA</h1>
+		<p class="text-lg md:text-2xl text-cream/90 font-light italic leading-relaxed">
+			{tagline}
+		</p>
+	</div>
+</section>

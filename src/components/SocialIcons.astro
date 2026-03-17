@@ -1,0 +1,25 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const socialLinks = [
+	{ platform: 'YouTube', url: 'https://www.youtube.com/@ianawamusic', icon: 'simple-icons:youtube' },
+	{ platform: 'Instagram', url: 'https://www.instagram.com/ianawa_/', icon: 'simple-icons:instagram' },
+	{ platform: 'Facebook', url: 'https://www.facebook.com/ianawamusic/', icon: 'simple-icons:facebook' },
+	{ platform: 'SoundCloud', url: 'https://soundcloud.com/ianawa', icon: 'simple-icons:soundcloud' },
+	{ platform: 'Spotify', url: 'https://open.spotify.com/artist/6dYY4VaUM4OF184hL4qxc7', icon: 'simple-icons:spotify' },
+];
+---
+
+<div class="flex items-center gap-4">
+	{socialLinks.map((link) => (
+		<a
+			href={link.url}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label={`Follow IANÄWA on ${link.platform}`}
+			class="text-cream/80 hover:text-white transition-colors"
+		>
+			<Icon name={link.icon} class="w-6 h-6" />
+		</a>
+	))}
+</div>
